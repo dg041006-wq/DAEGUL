@@ -19,11 +19,12 @@ function recordFail(key: string) {
   attempts.set(key, a);
 }
 
-const cookieOpts = () => ({
+// HTTPS(직접 또는 프록시/터널 뒤)면 Secure 쿠키. 같은 와이파이 http 접속에서도 로그인되도록 요청 기준으로 판단
+const cookieOpts = (req?: { protocol: string }) => ({
   path: "/",
   httpOnly: true,
   sameSite: "lax" as const,
-  secure: config.isProd,
+  secure: req ? req.protocol === "https" : config.isProd,
   maxAge: 30 * 24 * 3600,
 });
 
@@ -45,7 +46,7 @@ export async function authRoutes(app: FastifyInstance) {
     attempts.delete(key);
     const token = await createSession(u.id, m.org_id, req.headers["user-agent"]);
     await audit({ orgId: m.org_id, actorUserId: u.id, action: "auth.login", ip: req.ip });
-    reply.setCookie(SESSION_COOKIE, token, cookieOpts());
+    reply.setCookie(SESSION_COOKIE, token, cookieOpts(req));
     return { ok: true };
   });
 
@@ -99,7 +100,7 @@ export async function authRoutes(app: FastifyInstance) {
     });
     if (!result) return reply.code(404).send({ error: "유효하지 않거나 만료된 초대입니다." });
     const token = await createSession(result.userId, result.orgId, req.headers["user-agent"]);
-    reply.setCookie(SESSION_COOKIE, token, cookieOpts());
+    reply.setCookie(SESSION_COOKIE, token, cookieOpts(req));
     return { ok: true };
   });
 }

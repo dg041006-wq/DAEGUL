@@ -3,7 +3,9 @@
 스테이신 대표와 직원이 PC·휴대폰에서 함께 쓰는 내부 업무 앱(설치형 PWA)입니다.
 문의 → 대응 → 계약 → 작업 일정 → 납품 → 정산까지 한 흐름으로 관리하고, AI 직원 3명(운영비서 · 영업·상담 담당 · 경영·전략 담당)이 필요한 순간 대표님께 먼저 보고합니다.
 
-> **현재 상태:** 운영 배포 미완료(호스팅 계정 필요) · 카카오 상담톡 미연동 · 실제 AI 호출 미검증(API 키 필요).
+> **내 컴퓨터를 서버로 쓰기:** [`docs/LOCAL.md`](docs/LOCAL.md) — Node.js 설치 후 `start-stayscene.bat`(Windows) / `start-stayscene.command`(Mac) 더블클릭.
+>
+> **현재 상태:** 클라우드 운영 배포 미완료(호스팅 계정 필요) · 카카오 상담톡 미연동 · 실제 AI 호출 미검증(API 키 필요).
 > 정확한 구분과 검증 결과는 [`docs/STATUS.md`](docs/STATUS.md), 배포 절차는 [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## 주요 기능

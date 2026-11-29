@@ -9,7 +9,6 @@ import { hashPassword } from "../auth/password.js";
 import { createSession, SESSION_COOKIE } from "../auth/session.js";
 import { createOrganization } from "../lib/org.js";
 import { audit } from "../lib/audit.js";
-import { config } from "../config.js";
 
 async function setupOpen() {
   if (!process.env.SETUP_TOKEN) return false;
@@ -50,7 +49,7 @@ export async function setupRoutes(app: FastifyInstance) {
     });
     if (!r) return reply.code(409).send({ error: "이미 대표 계정이 있습니다." });
     const token = await createSession(r.userId, r.orgId, req.headers["user-agent"]);
-    reply.setCookie(SESSION_COOKIE, token, { path: "/", httpOnly: true, sameSite: "lax", secure: config.isProd, maxAge: 30 * 24 * 3600 });
+    reply.setCookie(SESSION_COOKIE, token, { path: "/", httpOnly: true, sameSite: "lax", secure: req.protocol === "https", maxAge: 30 * 24 * 3600 });
     return { ok: true };
   });
 }

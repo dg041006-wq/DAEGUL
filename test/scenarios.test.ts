@@ -253,7 +253,7 @@ describe("지표 정의", () => {
     const { analyticsOverview } = await import("../src/server/analytics/metrics.js");
     const { resolvePeriod } = await import("../src/server/lib/time.js");
     // 이 기회 하나만 포함되도록 기간 대신 직접 계산 검증
-    const a = await analyticsOverview({ orgId: ctx.orgId, userId: ctx.ownerId, role: "owner", perms: {} }, resolvePeriod(undefined, undefined, 1));
+    const a = await analyticsOverview({ orgId: ctx.orgId, userId: ctx.ownerId, role: "owner", perms: {} }, resolvePeriod(undefined, undefined, 2)); // 자정 직후 실행돼도 2시간 전 메시지가 포함되도록
     expect(a.firstResponse.respondedCount).toBeGreaterThan(0);
     const oppId = await oppOfConv("c-frt");
     const r = await q1<any>(

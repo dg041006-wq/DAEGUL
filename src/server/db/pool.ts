@@ -7,6 +7,8 @@ pg.types.setTypeParser(1700, (v) => (v === null ? null : Number(v)));
 pg.types.setTypeParser(20, (v) => (v === null ? null : Number(v)));
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
+// DB 재시작·연결 끊김으로 유휴 연결이 끊겨도 프로세스가 죽지 않게 (다음 쿼리에서 재연결)
+pool.on("error", (e) => console.error("db pool error:", e.message));
 
 export type Db = pg.Pool | pg.PoolClient;
 
